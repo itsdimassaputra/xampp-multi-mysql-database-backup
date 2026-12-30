@@ -7,10 +7,10 @@ Script PHP sederhana untuk melakukan backup seluruh database MySQL secara otomat
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/PHP-7%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
-<img src="https://img.shields.io/badge/MySQL-Compatible-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
-<img src="https://img.shields.io/badge/XAMPP-Windows-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" alt="XAMPP">
-<img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
+<img src="https://img.shields.io/badge/PHP-7%2B-777BB4?style=for-the-badge&logo=php&logoColor=white">
+<img src="https://img.shields.io/badge/MySQL-Compatible-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+<img src="https://img.shields.io/badge/XAMPP-Windows-FB7A24?style=for-the-badge&logo=xampp&logoColor=white">
+<img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white">
 </p>
 
 📖 Tentang Project
@@ -21,6 +21,17 @@ Script ini menggunakan mysqldump bawaan XAMPP untuk mengekspor setiap database k
 
 Dengan begitu, proses penyimpanan, pemindahan, dan pemulihan database menjadi lebih praktis tanpa harus melakukan export satu per satu melalui phpMyAdmin.
 
+📑 Daftar Isi
+✨ Fitur Utama
+🛠️ Teknologi
+📋 Persyaratan
+📥 Instalasi dan Konfigurasi
+📂 Hasil Backup
+♻️ Restore Database
+⚠️ Troubleshooting
+🔐 Keamanan
+📌 Catatan
+📄 License
 ✨ Fitur Utama
 🔄 Automatic Backup — Backup seluruh database MySQL secara otomatis.
 📁 Separate SQL Files — Setiap database disimpan dalam file .sql terpisah.
@@ -68,8 +79,9 @@ Letakkan project di dalam direktori htdocs:
 text
 C:\xampp\htdocs\backup-database\
 
+3. Struktur Folder Project
 
-Struktur folder project:
+Berikut struktur folder project:
 
 text
 backup-database/
@@ -79,8 +91,15 @@ backup-database/
 │
 └── backup_sql/
 
-Folder backup_sql akan dibuat secara otomatis ketika proses backup dijalankan jika belum tersedia.
-3. Konfigurasi Database
+
+Keterangan:
+
+File / Folder	Fungsi
+backup_database.php	Script utama untuk menjalankan proses backup database.
+README.md	Dokumentasi penggunaan project.
+backup_sql/	Folder penyimpanan seluruh hasil backup database.
+Catatan: Folder backup_sql/ akan dibuat secara otomatis ketika script dijalankan jika folder tersebut belum tersedia.
+4. Konfigurasi Database
 
 Buka file backup_database.php, kemudian sesuaikan konfigurasi koneksi database berikut:
 
@@ -100,7 +119,7 @@ $user	Username database MySQL
 $pass	Password database MySQL
 $mysqldump	Lokasi file mysqldump.exe
 Jika MySQL Anda menggunakan password, isi variabel $pass sesuai konfigurasi database.
-4. Jalankan XAMPP
+5. Jalankan XAMPP
 
 Buka XAMPP Control Panel, kemudian aktifkan:
 
@@ -109,7 +128,7 @@ MySQL
 
 Pastikan kedua service berjalan dengan normal.
 
-5. Jalankan Proses Backup
+6. Jalankan Proses Backup
 
 Buka browser dan akses alamat berikut:
 
