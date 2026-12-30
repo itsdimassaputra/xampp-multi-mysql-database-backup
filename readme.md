@@ -1,172 +1,138 @@
-MySQL Database Backup
+🗄️ MySQL Database Backup - XAMPP
 
 <p align="center">
-<strong>Aplikasi Backup Database MySQL Otomatis Menggunakan PHP dan XAMPP</strong>
+<b>Automatic MySQL Database Backup for XAMPP on Windows</b>
+<br>
+Script PHP sederhana untuk melakukan backup seluruh database MySQL secara otomatis menggunakan <code>mysqldump</code>.
 </p>
 
 <p align="center">
-Script PHP sederhana untuk membackup seluruh database MySQL secara otomatis menjadi file SQL terpisah menggunakan mysqldump.
-</p>
-
-<p align="center">
-<img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+<img src="https://img.shields.io/badge/PHP-7%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
 <img src="https://img.shields.io/badge/MySQL-Compatible-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+<img src="https://img.shields.io/badge/XAMPP-Windows-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" alt="XAMPP">
 <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
-<img src="https://img.shields.io/badge/Server-XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" alt="XAMPP">
 </p>
 
 📖 Tentang Project
 
-MySQL Database Backup adalah script berbasis PHP yang dibuat untuk mempermudah proses backup seluruh database MySQL pada server lokal menggunakan XAMPP.
+MySQL Database Backup - XAMPP merupakan script PHP yang dirancang untuk mempermudah proses backup seluruh database MySQL atau MariaDB pada lingkungan XAMPP Windows.
 
-Dengan aplikasi ini, Anda tidak perlu melakukan export database satu per satu melalui phpMyAdmin.
+Script ini menggunakan mysqldump bawaan XAMPP untuk mengekspor setiap database ke dalam file .sql secara terpisah.
 
-Script akan secara otomatis mendeteksi seluruh database yang tersedia di server MySQL, kemudian melakukan backup setiap database menjadi file .sql secara terpisah.
+Dengan begitu, proses penyimpanan, pemindahan, dan pemulihan database menjadi lebih praktis tanpa harus melakukan export satu per satu melalui phpMyAdmin.
 
-Proses backup menggunakan utilitas mysqldump.exe yang sudah tersedia pada instalasi XAMPP.
-
-🎯 Tujuan
-Mempermudah proses backup banyak database sekaligus.
-Menghemat waktu dibandingkan export manual melalui phpMyAdmin.
-Menyimpan setiap database dalam file SQL terpisah.
-Memudahkan proses pemindahan dan pemulihan database.
-Membuat pengelolaan backup database lebih terstruktur.
 ✨ Fitur Utama
-Backup Otomatis — Mendeteksi dan membackup seluruh database MySQL secara otomatis.
-Multiple Database Backup — Membackup banyak database dalam satu kali proses.
-File SQL Terpisah — Setiap database disimpan dalam satu file .sql.
-Pengecualian Database Sistem — Mengabaikan database bawaan MySQL.
-Backup Stored Procedures & Functions — Mendukung backup prosedur dan fungsi database.
-Backup Triggers — Menyertakan trigger database.
-Backup Events — Menyertakan event database.
-Dukungan UTF-8 — Menggunakan karakter encoding UTF-8 MB4.
-Konsistensi Transaksi — Menggunakan opsi --single-transaction untuk tabel transaksional.
-Informasi Status Backup — Menampilkan informasi backup berhasil maupun gagal.
-Pembuatan Folder Otomatis — Membuat folder penyimpanan backup jika belum tersedia.
-🛠️ Teknologi yang Digunakan
-PHP
-MySQL / MariaDB
-XAMPP
-mysqldump
-📋 Persyaratan Sistem
+🔄 Automatic Backup — Backup seluruh database MySQL secara otomatis.
+📁 Separate SQL Files — Setiap database disimpan dalam file .sql terpisah.
+🚫 System Database Exclusion — Mengabaikan database sistem MySQL.
+⚙️ Stored Procedures & Functions — Mendukung backup prosedur dan fungsi.
+🔔 Triggers Support — Mendukung backup triggers.
+📅 Events Support — Mendukung backup events.
+🛠️ Built-in mysqldump — Menggunakan mysqldump bawaan XAMPP.
+📊 Backup Status — Menampilkan informasi backup berhasil atau gagal.
+📂 Automatic Directory — Membuat folder penyimpanan backup secara otomatis.
+🛠️ Teknologi
+Teknologi	Keterangan
+PHP	Bahasa pemrograman utama
+MySQL / MariaDB	Database management system
+XAMPP	Local development environment
+mysqldump	Database backup utility
+📋 Persyaratan
 
-Sebelum menggunakan aplikasi ini, pastikan perangkat Anda sudah memiliki:
+Sebelum menggunakan project ini, pastikan perangkat Anda sudah memiliki:
 
 Windows 10 atau Windows 11.
 XAMPP sudah terinstal.
-Apache dan MySQL dalam kondisi berjalan.
+Apache dan MySQL berjalan melalui XAMPP Control Panel.
 PHP dengan fungsi exec() aktif.
-File mysqldump.exe tersedia pada folder instalasi XAMPP.
-Lokasi mysqldump
+File mysqldump.exe tersedia di direktori MySQL XAMPP.
 
-Lokasi default pada XAMPP:
+Lokasi default mysqldump:
 
 text
 C:\xampp\mysql\bin\mysqldump.exe
 
-📥 Instalasi
+📥 Instalasi dan Konfigurasi
 1. Clone Repository
 
-Buka Command Prompt atau Git Bash, kemudian jalankan perintah berikut:
+Buka terminal atau Command Prompt, kemudian jalankan:
 
 bash
-git clone https://github.com/USERNAME/mysql-database-backup.git
+git clone https://github.com/USERNAME/REPOSITORY.git
 
-
-Ganti USERNAME dengan username GitHub Anda.
-
+Ganti USERNAME dan REPOSITORY sesuai dengan repository GitHub Anda.
 2. Pindahkan ke Folder XAMPP
 
-Letakkan folder project ke dalam direktori htdocs:
+Letakkan project di dalam direktori htdocs:
 
 text
-C:\xampp\htdocs\mysql-database-backup\
+C:\xampp\htdocs\backup-database\
 
-3. Struktur Folder
 
 Struktur folder project:
 
 text
-mysql-database-backup/
+backup-database/
 │
 ├── backup_database.php
 ├── README.md
-├── .gitignore
 │
 └── backup_sql/
-    └── (File hasil backup akan tersimpan di sini)
 
+Folder backup_sql akan dibuat secara otomatis ketika proses backup dijalankan jika belum tersedia.
+3. Konfigurasi Database
 
-Folder backup_sql akan dibuat secara otomatis ketika proses backup dijalankan.
-
-⚙️ Konfigurasi
-
-Buka file backup_database.php, kemudian sesuaikan konfigurasi koneksi MySQL berikut:
+Buka file backup_database.php, kemudian sesuaikan konfigurasi koneksi database berikut:
 
 php
-// Konfigurasi Database MySQL
 $host = "localhost";
 $user = "root";
 $pass = "";
 
-// Lokasi mysqldump XAMPP
 $mysqldump = "C:\\xampp\\mysql\\bin\\mysqldump.exe";
 
 
 Keterangan konfigurasi:
 
 Parameter	Keterangan
-$host	Alamat server MySQL
-$user	Username MySQL
-$pass	Password MySQL
+$host	Host server MySQL
+$user	Username database MySQL
+$pass	Password database MySQL
 $mysqldump	Lokasi file mysqldump.exe
-
-Catatan: Jika MySQL Anda menggunakan password, silakan isi variabel $pass sesuai konfigurasi database.
-
-🚀 Cara Menggunakan
-1. Jalankan XAMPP
+Jika MySQL Anda menggunakan password, isi variabel $pass sesuai konfigurasi database.
+4. Jalankan XAMPP
 
 Buka XAMPP Control Panel, kemudian aktifkan:
 
 Apache
 MySQL
-2. Buka Aplikasi
+
+Pastikan kedua service berjalan dengan normal.
+
+5. Jalankan Proses Backup
 
 Buka browser dan akses alamat berikut:
 
 text
-http://localhost/mysql-database-backup/backup_database.php
+http://localhost/backup-database/backup_database.php
 
-3. Jalankan Proses Backup
 
-Script akan menjalankan proses berikut secara otomatis:
+Script akan secara otomatis:
 
-Menghubungkan aplikasi ke server MySQL.
-Mengambil daftar seluruh database yang tersedia.
+Membaca seluruh database yang tersedia.
 Mengabaikan database sistem MySQL.
-Melakukan export setiap database menggunakan mysqldump.
-Menyimpan setiap database menjadi file SQL terpisah.
-Menampilkan status backup berhasil atau gagal.
-4. Periksa Hasil Backup
+Melakukan backup setiap database.
+Menyimpan hasil backup dalam file .sql terpisah.
+Menampilkan status proses backup.
+📂 Hasil Backup
 
-Seluruh file backup akan tersimpan di folder:
-
-text
-C:\xampp\htdocs\mysql-database-backup\backup_sql\
-
-📂 Contoh Hasil Backup
-
-Misalnya terdapat beberapa database pada server MySQL:
+Seluruh file hasil backup akan disimpan di direktori:
 
 text
-database_toko
-database_sekolah
-database_inventory
-database_keuangan
-database_website
+backup-database/backup_sql/
 
 
-Maka hasil backup akan menjadi:
+Contoh struktur hasil backup:
 
 text
 backup_sql/
@@ -180,55 +146,46 @@ backup_sql/
 
 Setiap file SQL berisi struktur tabel dan data dari database masing-masing.
 
-Database yang Tidak Dibackup
-
-Secara default, script akan melewati database sistem berikut:
+Database sistem yang tidak ikut dibackup:
 
 information_schema
 performance_schema
 mysql
 sys
-♻️ Cara Restore Database
+♻️ Restore Database
 
-Untuk mengembalikan database dari file hasil backup, Anda dapat menggunakan phpMyAdmin.
+Untuk mengembalikan database dari file backup, ikuti langkah berikut:
 
-1. Buka phpMyAdmin
+1. Buat Database Baru
 
-Akses alamat berikut melalui browser:
+Buka phpMyAdmin melalui browser:
 
 text
 http://localhost/phpmyadmin
 
-2. Buat Database Baru
 
-Buat database baru dengan nama sesuai file backup.
+Kemudian buat database baru dengan nama yang sesuai.
 
-Contoh:
-
-text
-database_toko
-
-3. Import File SQL
-
-Ikuti langkah berikut:
-
+2. Import File SQL
 Pilih database tujuan.
 Klik menu Import.
 Pilih file .sql dari folder backup_sql.
 Klik tombol Import atau Go.
 Tunggu hingga proses import selesai.
 
-Database akan dipulihkan sesuai isi file backup.
+Database akan dipulihkan sesuai dengan isi file backup yang dipilih.
 
-🔧 Troubleshooting
+⚠️ Troubleshooting
+
+Berikut beberapa kendala yang mungkin terjadi saat menjalankan script.
+
 1. Error: exec() is disabled
 
-Jika muncul pesan bahwa fungsi exec() dinonaktifkan:
+Jika muncul error terkait fungsi exec():
 
-Buka file konfigurasi php.ini.
+Buka file php.ini.
 Cari konfigurasi disable_functions.
-Pastikan fungsi exec tidak tercantum dalam daftar fungsi yang dinonaktifkan.
-Simpan perubahan.
+Pastikan exec tidak tercantum dalam daftar fungsi yang dinonaktifkan.
 Restart Apache melalui XAMPP Control Panel.
 2. Error: mysqldump.exe not found
 
@@ -240,85 +197,51 @@ text
 C:\xampp\mysql\bin\mysqldump.exe
 
 
-Jika XAMPP diinstal pada direktori lain, sesuaikan konfigurasi $mysqldump.
+Jika lokasi instalasi XAMPP berbeda, sesuaikan variabel $mysqldump.
 
-3. Koneksi Database Gagal
-
-Periksa beberapa hal berikut:
-
-Service MySQL sudah berjalan.
-Host database sudah benar.
-Username dan password sudah sesuai.
-User MySQL memiliki hak akses yang diperlukan.
-4. File Backup Kosong atau Gagal Dibuat
+3. Backup Gagal karena Akses Database
 
 Pastikan:
 
-Folder backup memiliki izin untuk menulis file.
-Database dapat diakses.
-mysqldump.exe dapat dijalankan.
-User MySQL memiliki hak akses yang diperlukan.
-Periksa pesan error yang ditampilkan oleh aplikasi.
+Username dan password MySQL sudah benar.
+MySQL sedang berjalan.
+User database memiliki hak akses yang diperlukan untuk membaca database dan objek terkait.
+4. File SQL Kosong
+
+Beberapa hal yang perlu diperiksa:
+
+Pastikan service MySQL sedang berjalan.
+Pastikan database memiliki data.
+Periksa pesan error yang ditampilkan oleh script.
+Pastikan proses mysqldump berhasil dijalankan.
 🔐 Keamanan
 
-File backup database dapat berisi informasi penting dan data sensitif.
+Beberapa hal penting yang perlu diperhatikan:
 
-Untuk menjaga keamanan data, perhatikan beberapa hal berikut:
+Jangan mengunggah file backup database yang berisi data pribadi atau informasi rahasia ke repository publik.
+Hindari menyimpan password database secara langsung di repository publik.
+Batasi akses ke folder backup agar tidak dapat diakses oleh pihak yang tidak berwenang.
+Sebaiknya tambahkan folder backup ke .gitignore.
 
-Jangan mengunggah file backup database asli ke repository GitHub publik.
-Jangan menyimpan password database di repository publik.
-Batasi akses terhadap file backup.
-Simpan salinan backup di lokasi yang aman.
-Lakukan pengujian restore secara berkala.
-Sebaiknya simpan file backup di luar direktori web yang dapat diakses publik.
-Konfigurasi .gitignore
-
-Tambahkan konfigurasi berikut ke file .gitignore agar file backup tidak ikut terunggah ke GitHub:
+Contoh konfigurasi .gitignore:
 
 gitignore
-# File Backup Database
+# Ignore database backup files
 /backup_sql/
-*.sql
-*.sql.gz
 
-# File Konfigurasi Sensitif
-.env
-config.local.php
+Penting: Pastikan file backup tersimpan di lokasi yang aman dan lakukan pengujian restore secara berkala untuk memastikan backup dapat digunakan.
+📌 Catatan
+Project ini ditujukan untuk penggunaan lokal menggunakan XAMPP pada Windows.
+Proses backup menggunakan utility mysqldump.
+Tidak perlu melakukan export database satu per satu melalui phpMyAdmin.
+Setiap database akan menghasilkan file SQL tersendiri.
+Pastikan konfigurasi MySQL dan lokasi mysqldump.exe sudah sesuai sebelum menjalankan script.
+📄 License
 
-# File Sementara
-*.log
-*.tmp
-
-🗺️ Rencana Pengembangan
-
-Beberapa fitur yang dapat dikembangkan pada versi berikutnya:
-
-Kompresi hasil backup menjadi ZIP.
-Penamaan file backup berdasarkan tanggal dan waktu.
-Riwayat proses backup.
-Informasi ukuran file backup.
-Tampilan web dengan tombol Backup Sekarang.
-Backup otomatis berdasarkan jadwal.
-Penghapusan backup lama secara otomatis.
-Pemilihan database sebelum proses backup.
-Indikator progres backup.
-🤝 Kontribusi
-
-Kontribusi, saran, dan laporan bug sangat terbuka untuk pengembangan project ini.
-
-Jika Anda memiliki ide untuk meningkatkan fitur atau menemukan masalah, silakan:
-
-Buat Issue baru.
-Jelaskan masalah atau ide pengembangan.
-Jika ingin berkontribusi, silakan ajukan Pull Request.
-📄 Lisensi
-
-Project ini dapat digunakan, dimodifikasi, dan dikembangkan untuk kebutuhan pribadi maupun pengembangan aplikasi.
+Project ini bebas digunakan dan dimodifikasi untuk kebutuhan pribadi maupun pengembangan aplikasi.
 
 <p align="center">
-<strong>MySQL Database Backup</strong>
+<b>Developed with ❤️ using PHP & MySQL</b>
 <br>
-Dibuat dengan ❤️ menggunakan PHP dan MySQL.
-<br><br>
-⭐ Jika project ini bermanfaat, jangan lupa berikan Star pada repository ini!
+<sub>Simple • Practical • Automatic Database Backup</sub>
 </p>
